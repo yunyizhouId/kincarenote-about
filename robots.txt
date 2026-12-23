@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kincarenote.pages.dev/sitemap.xml
