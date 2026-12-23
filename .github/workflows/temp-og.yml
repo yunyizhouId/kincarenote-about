@@ -1,0 +1,21 @@
+name: temp-og
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make og.png from app icon
+        run: |
+          curl -sL https://raw.githubusercontent.com/yunyizhouId/kincarenote/main/icon.svg -o /tmp/icon.svg
+          pip install -q cairosvg
+          python3 -c "import cairosvg; cairosvg.svg2png(url='/tmp/icon.svg', write_to='og.png', output_width=1080, output_height=1080, background_color='white')"
+          rm -rf .github/workflows/temp-og.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add og.png'
+          git push
