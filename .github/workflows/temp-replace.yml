@@ -1,0 +1,19 @@
+name: temp-replace
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace CF analytics token
+        run: |
+          grep -rl '__CF_ANALYTICS_TOKEN__' . --exclude-dir=.git | xargs -r sed -i 's/__CF_ANALYTICS_TOKEN__/0fd3ec3bd8e24fcaa26f51545a7de706/g'
+          rm -rf .github/workflows/temp-replace.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Set Cloudflare Web Analytics token'
+          git push
